@@ -1,0 +1,30 @@
+ANOTAÇÕES PARA APRESENTAR O PROJETO
+
+Demonstração
+- Iniciar a API com a memória vazia.
+- Cadastrar as questões do arquivo GeradorProvas.http.
+- Consultar uma questão e mostrar a letra correta.
+- Listar por disciplina e depois por conteúdo.
+- Gerar uma prova e consultar o ID retornado.
+- Conferir que a consulta mantém as questões e a ordem do sorteio.
+- Mostrar os exemplos de dados inválidos, ID inexistente e questões insuficientes.
+
+Caminho do POST /provas
+ProvasController recebe o DTO e chama ServicoGeradorProva.
+O serviço filtra as questões pelo repositório e verifica a quantidade disponível.
+O embaralhador sorteia a ordem e o serviço seleciona a quantidade solicitada.
+A classe Prova valida os dados e as questões. O repositório guarda a prova.
+MapeadorProva converte o objeto em DTO e o controller retorna 201.
+
+Arquivos para revisar antes da apresentação
+- Questao.cs: regras das alternativas e validação dos campos.
+- Prova.cs: lista de questões e rejeição de questões repetidas.
+- ServicoGeradorProva.cs: coordenação da geração.
+- MapeadorProva.cs: numeração das questões e letras das alternativas.
+- Program.cs: registro dos repositórios e serviços na injeção de dependência.
+
+Pontos para entender
+Os repositórios são Singleton para manter as listas entre requisições.
+Os serviços recebem interfaces pelo construtor, seguindo a inversão de dependência.
+Os DTOs determinam quais dados entram e saem da API.
+As listas do domínio são expostas apenas para leitura, conforme o enunciado.

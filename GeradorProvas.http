@@ -1,0 +1,178 @@
+@baseUrl = http://localhost:5080
+# Execute de cima para baixo, com a API recém-iniciada.
+
+### 1. Cadastrar questão
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "SOLID",
+  "enunciado": "Qual princípio afirma que uma classe deve ter um único motivo para mudar?",
+  "alternativas": [
+    {
+      "texto": "Responsabilidade Única",
+      "correta": true
+    },
+    {
+      "texto": "Aberto-Fechado",
+      "correta": false
+    },
+    {
+      "texto": "Inversão de Dependência",
+      "correta": false
+    }
+  ]
+}
+
+### 2. Cadastrar questão
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "SOLID",
+  "enunciado": "Qual princípio orienta depender de abstrações?",
+  "alternativas": [
+    {
+      "texto": "Segregação de Interfaces",
+      "correta": false
+    },
+    {
+      "texto": "Inversão de Dependência",
+      "correta": true
+    },
+    {
+      "texto": "Substituição de Liskov",
+      "correta": false
+    }
+  ]
+}
+
+### 3. Cadastrar questão
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "Design Patterns",
+  "enunciado": "Qual padrão encapsula algoritmos intercambiáveis?",
+  "alternativas": [
+    {
+      "texto": "Singleton",
+      "correta": false
+    },
+    {
+      "texto": "Strategy",
+      "correta": true
+    },
+    {
+      "texto": "Observer",
+      "correta": false
+    }
+  ]
+}
+
+### 4. Cadastrar questão
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "Design Patterns",
+  "enunciado": "Qual padrão notifica interessados sobre mudanças de estado?",
+  "alternativas": [
+    {
+      "texto": "Observer",
+      "correta": true
+    },
+    {
+      "texto": "Factory Method",
+      "correta": false
+    },
+    {
+      "texto": "Adapter",
+      "correta": false
+    }
+  ]
+}
+
+### 5. Cadastrar questão
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "Camadas",
+  "enunciado": "Qual camada implementa os repositórios em memória?",
+  "alternativas": [
+    {
+      "texto": "Domínio",
+      "correta": false
+    },
+    {
+      "texto": "Aplicação",
+      "correta": false
+    },
+    {
+      "texto": "Infraestrutura",
+      "correta": true
+    }
+  ]
+}
+
+### Consultar questão - 200 com letraCorreta
+GET {{baseUrl}}/questoes/1
+
+### Listar por disciplina - 200, cinco questões
+GET {{baseUrl}}/questoes?disciplina=POO%20II
+
+### Listar com conteúdo - 200, duas questões
+GET {{baseUrl}}/questoes?disciplina=POO%20II&conteudo=SOLID
+
+### Filtro sem resultados - 200 e []
+GET {{baseUrl}}/questoes?disciplina=Inexistente
+
+### Gerar prova - 201, três questões sem gabarito
+POST {{baseUrl}}/provas
+Content-Type: application/json
+
+{
+  "nome": "Avaliação A1",
+  "disciplina": "POO II",
+  "conteudos": [
+    "SOLID",
+    "Design Patterns"
+  ],
+  "numeroQuestoes": 3
+}
+
+### Consultar prova - 200, mesma ordem da geração
+GET {{baseUrl}}/provas/1
+
+### Questão inexistente - 404
+GET {{baseUrl}}/questoes/999999
+
+### Prova inexistente - 404
+GET {{baseUrl}}/provas/999999
+
+### Disciplina obrigatória - 400
+GET {{baseUrl}}/questoes
+
+### Quantidade insuficiente - 422, informa quantidade disponível
+POST {{baseUrl}}/provas
+Content-Type: application/json
+
+{"nome":"Grande","disciplina":"POO II","conteudos":["SOLID"],"numeroQuestoes":100}
+
+### Número inválido - 400
+POST {{baseUrl}}/provas
+Content-Type: application/json
+
+{"nome":"Teste","disciplina":"POO II","conteudos":["SOLID"],"numeroQuestoes":0}
+
+### Duas alternativas corretas - 400
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{"disciplina":"POO II","conteudo":"SOLID","enunciado":"Inválida","alternativas":[{"texto":"A","correta":true},{"texto":"B","correta":true}]}
